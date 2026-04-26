@@ -21,10 +21,10 @@ export default async function TvDetailPage({ params }: { params: { tv: string } 
   if (!tvRes.ok) return notFound();
 
   const tv = await tvRes.json();
-  const trailerData = await trailerRes.json();
-  const castData = await castRes.json();
-  const comments = await commentsRes.json();
-  const rating = await ratingRes.json();
+  const trailerData = trailerRes.ok ? await trailerRes.json() : {};
+  const castData = castRes.ok ? await castRes.json() : {};
+  const comments = commentsRes.ok ? await commentsRes.json() : [];
+  const rating = ratingRes.ok ? await ratingRes.json() : {};
 
   return (
     <TvDetailClient
